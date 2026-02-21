@@ -1,0 +1,30 @@
+<p>login works!</p>
+<div class="login-container">
+  <h2>Iniciar sesión</h2>
+
+  <form (ngSubmit)="onSubmit()" #loginForm="ngForm">
+
+    <label>Email</label>
+    <input
+  type="email"
+  name="email"
+  [(ngModel)]="email"
+  required
+/>
+    <label>Password</label>
+    <input
+      type="password"
+      name="password"
+      [(ngModel)]="password"
+      required
+      minlength="4"
+    />
+
+    <button type="submit" [disabled]="loginForm.invalid">
+      Entrar
+    </button>
+
+  </form>
+
+  <p *ngIf="error" class="error">{{ error }}</p>
+</div>
